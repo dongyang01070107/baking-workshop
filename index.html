@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e8">
+  <meta name="description" content="第 4 題烘焙手作工作坊報名與查詢">
+  <title>烘焙手作工作坊｜週六午後</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="api.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body class="public-page">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="烘焙手作工作坊首頁">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img"><path d="M11 25c0-8 5-14 13-14s13 6 13 14v10H11V25Z"/><path d="M17 18c-1 3-1 7 0 10m7-12c-1 4-1 8 0 12m7-10c-1 3-1 6 0 9"/><path d="M9 37h30"/></svg>
+      </span>
+      <span><strong>週六午後</strong><small>BAKE A LITTLE JOY</small></span>
+    </a>
+    <a class="header-link" href="#register">立即報名 <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="event-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> SATURDAY BAKING WORKSHOP · 第 4 題</p>
+        <h1 id="event-title">把週六午後，<br><em>烤成喜歡的樣子。</em></h1>
+        <p class="hero-intro">揉一揉、拌一拌，讓烤箱裡的香氣替週末按下慢速鍵。選一道想親手完成的甜點，帶著剛出爐的好心情回家。</p>
+        <div class="hero-pills"><span>週六下午</span><span>現場繳費</span><span>小班手作・限額 5 位</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-sun"></div><div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✦</div>
+        <svg class="art-bowl" viewBox="0 0 340 310" role="img">
+          <ellipse cx="176" cy="264" rx="129" ry="18" fill="#d5b99d" opacity=".34"/>
+          <path d="M63 137c12 87 55 131 113 131s101-44 113-131H63Z" fill="#c77854"/>
+          <path d="M70 142c21 33 61 49 106 49s85-16 106-49" fill="none" stroke="#f4d9bf" stroke-width="10" stroke-linecap="round"/>
+          <path d="M86 133c0-45 37-82 84-82s84 37 84 82" fill="#f5dfc6" stroke="#714b3b" stroke-width="6"/>
+          <path d="M104 126c11-22 26-33 45-34m21-30c19 12 29 27 34 45m-87 2c7-5 15-7 24-7m63-3c9 1 18 5 25 12" fill="none" stroke="#c88c64" stroke-width="7" stroke-linecap="round"/>
+          <path d="m199 49 25-30m-11 38 31-16" fill="none" stroke="#714b3b" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="99" cy="212" r="8" fill="#f0c59c"/><circle cx="253" cy="222" r="6" fill="#f0c59c"/>
+        </svg>
+        <span class="art-caption">made by hand, shared with joy</span>
+      </div>
+    </section>
+
+    <section class="event-strip wrap" aria-label="活動資訊">
+      <div class="event-fact"><span class="fact-icon" aria-hidden="true">◷</span><span><small>活動時間</small><strong>每週六下午</strong></span></div>
+      <div class="event-fact"><span class="fact-icon" aria-hidden="true">⌖</span><span><small>付款方式</small><strong>活動現場繳費</strong></span></div>
+      <div class="event-fact"><span class="fact-icon" aria-hidden="true">♡</span><span><small>報名狀態</small><strong id="open-status">讀取中…</strong></span></div>
+      <div class="event-fact"><span class="fact-icon" aria-hidden="true">♧</span><span><small>正取名額</small><strong><span id="confirmed-count">—</span> / <span id="capacity-count">—</span> 位</strong></span></div>
+    </section>
+
+    <section class="wrap status-note" id="closed-notice" hidden role="status"></section>
+
+    <section class="content-grid wrap" id="register">
+      <div class="section-heading">
+        <p class="eyebrow">YOUR LITTLE BAKING MOMENT</p>
+        <h2>預約一個甜甜的下午</h2>
+        <p>選好今天想做的點心，其他就交給揉麵糰的雙手。</p>
+      </div>
+      <aside class="privacy-warning" role="note"><span aria-hidden="true">✳</span><strong>課程作業提醒</strong><p>這是課程作業，請勿填寫真實的個人資料。</p></aside>
+
+      <form id="registration-form" class="panel form-panel" novalidate>
+        <div class="panel-title"><span class="step-number">01</span><div><h3>留下報名資料</h3><p>欄位皆為必填，圍裙可自由加購。</p></div></div>
+        <div class="form-grid">
+          <div class="field"><label for="name">姓名 <span class="required">必填</span></label><input id="name" name="name" autocomplete="name" maxlength="80" placeholder="怎麼稱呼你？" required aria-describedby="name-error"><small class="field-error" id="name-error"></small></div>
+          <div class="field"><label for="email">Email <span class="required">必填</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="hello@example.com" required aria-describedby="email-error"><small class="field-error" id="email-error"></small></div>
+          <div class="field"><label for="phone">手機號碼 <span class="required">必填</span></label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="09xxxxxxxx" required aria-describedby="phone-error"><small class="field-hint">請填 09 開頭的 10 碼號碼</small><small class="field-error" id="phone-error"></small></div>
+          <div class="field"><label for="item">今天想做的甜點 <span class="required">必選</span></label><select id="item" name="item" required aria-describedby="item-error"><option value="">請選擇一項</option><option value="蛋塔">蛋塔・NT$250</option><option value="戚風蛋糕">戚風蛋糕・NT$350</option><option value="手工餅乾">手工餅乾・NT$200</option></select><small class="field-error" id="item-error"></small></div>
+        </div>
+        <label class="addon-option" for="apron"><input id="apron" name="apron" type="checkbox"><span class="custom-check" aria-hidden="true"></span><span class="addon-copy"><strong>加購工作圍裙</strong><small>活動當天帶回一條自己的烘焙圍裙</small></span><span class="addon-price">+ NT$100</span></label>
+        <div class="estimate-row"><span>費用試算 <small>（後端將重新計算）</small></span><strong id="estimate">NT$ —</strong></div>
+        <label class="consent-check" for="consent"><input id="consent" name="consent" type="checkbox"><span class="custom-check" aria-hidden="true"></span><span>我已閱讀個資告知並同意資料蒐集。<small>蒐集目的：處理本活動報名、聯繫與現場報到。保存期限：活動結束後 30 日內刪除。</small></span></label>
+        <small class="field-error consent-error" id="consent-error"></small>
+        <p class="form-error" id="register-error" role="alert"></p>
+        <button class="button button-primary button-wide" id="submit-registration" type="submit" disabled>讀取活動資訊… <span aria-hidden="true">→</span></button>
+        <p class="onsite-note"><span aria-hidden="true">✳</span> 本活動採現場繳費，線上不收款。</p>
+      </form>
+
+      <aside class="sidebar-stack">
+        <div class="panel menu-card">
+          <p class="eyebrow">BAKE YOUR FAVORITE</p><h3>今日甜點選單</h3>
+          <ul class="menu-list" id="menu-list">
+            <li><span class="menu-dot tart"></span><span>蛋塔<small>酥香層層，奶香剛好</small></span><strong>NT$250</strong></li>
+            <li><span class="menu-dot cake"></span><span>戚風蛋糕<small>輕柔蓬鬆的午後雲朵</small></span><strong>NT$350</strong></li>
+            <li><span class="menu-dot cookie"></span><span>手工餅乾<small>烤出自己的喜歡口味</small></span><strong>NT$200</strong></li>
+          </ul>
+          <div class="menu-apron"><span>＋</span><span><strong>工作圍裙</strong><small>加購一件</small></span><b>NT$100</b></div>
+        </div>
+        <div class="panel deadline-card"><span class="deadline-icon" aria-hidden="true">⌛</span><div><small>報名截止時間</small><strong id="deadline-text">讀取中…</strong><p>候補會依報名順序遞補。</p></div></div>
+      </aside>
+    </section>
+
+    <section class="lookup-section" id="lookup">
+      <div class="wrap lookup-grid">
+        <div class="lookup-intro"><p class="eyebrow">ALREADY REGISTERED?</p><h2>查詢與取消</h2><p>輸入報名成功時取得的查詢碼與 Email。取消正取後，候補第一位將依序遞補。</p><div class="lookup-decoration" aria-hidden="true">✳ <span>☼</span> ✦</div></div>
+        <div class="panel lookup-panel">
+          <form id="lookup-form" novalidate>
+            <div class="field"><label for="lookup-code">8 碼查詢碼</label><input id="lookup-code" name="queryCode" maxlength="8" autocomplete="off" placeholder="例如 ABCD2345" required aria-describedby="lookup-code-error"><small class="field-error" id="lookup-code-error"></small></div>
+            <div class="field"><label for="lookup-email">報名 Email</label><input id="lookup-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="報名時使用的 Email" required aria-describedby="lookup-email-error"><small class="field-error" id="lookup-email-error"></small></div>
+            <p class="form-error" id="lookup-error" role="alert"></p>
+            <button class="button button-secondary button-wide" id="lookup-submit" type="submit">查詢報名 <span aria-hidden="true">→</span></button>
+          </form>
+          <div id="lookup-result" class="lookup-result" hidden></div>
+          <div id="cancel-confirm" class="cancel-confirm" hidden role="group" aria-label="確認取消報名"><p>確定取消這筆報名嗎？取消後無法復原。</p><div><button type="button" class="button button-danger" id="confirm-cancel">確認取消</button><button type="button" class="button button-quiet" id="keep-registration">保留報名</button></div></div>
+          <p class="form-error" id="cancel-error" role="alert"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap"><a class="footer-brand" href="index.html">週六午後 <span>·</span> BAKE A LITTLE JOY</a><div class="footer-meta"><span>視傳四勤 121253015 陳冬昀</span><a href="https://github.com/dongyang01070107/baking-workshop" aria-label="原始碼儲存庫">原始碼</a><span>前端 v2</span><span>API <b class="api-version">—</b></span></div></footer>
+</body>
+</html>

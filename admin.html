@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e8">
+  <title>活動管理｜烘焙手作工作坊</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="api.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M11 25c0-8 5-14 13-14s13 6 13 14v10H11V25Z"/><path d="M17 18c-1 3-1 7 0 10m7-12c-1 4-1 8 0 12m7-10c-1 3-1 6 0 9"/><path d="M9 37h30"/></svg></span><span><strong>週六午後</strong><small>WORKSHOP ADMIN</small></span></a>
+    <a class="header-link" href="index.html">返回報名頁 <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="admin-main wrap">
+    <div class="admin-heading"><div><p class="eyebrow">BAKE A LITTLE JOY · MANAGEMENT</p><h1>活動管理</h1><p>查看報名名單、統計收款並管理報名開關。</p></div><div class="admin-live"><span class="live-dot"></span>資料即時同步</div></div>
+
+    <section class="panel login-panel" id="login-panel">
+      <div class="login-icon" aria-hidden="true">⌑</div><div><h2>管理者登入</h2><p>請輸入管理密碼以檢視報名資料。</p></div>
+      <form id="login-form" class="login-form"><label class="sr-only" for="admin-password">管理密碼</label><input id="admin-password" type="password" autocomplete="current-password" placeholder="管理密碼" required><button type="submit" class="button button-primary" id="login-submit">登入</button></form>
+      <p class="form-error" id="login-error" role="alert"></p>
+    </section>
+
+    <section class="admin-dashboard" id="admin-dashboard" hidden>
+      <div class="admin-toolbar"><div><p class="eyebrow">REGISTRATION OVERVIEW</p><h2>報名總覽</h2></div><div class="toolbar-actions"><button class="button button-secondary" type="button" id="refresh-list">重新整理</button><button class="button button-outline" type="button" id="export-csv">匯出 CSV <span aria-hidden="true">↓</span></button><button class="button button-quiet" type="button" id="logout">登出</button></div></div>
+      <div class="stat-grid">
+        <article class="stat-card"><span class="stat-label">報名總人數</span><strong id="stat-total">0</strong><small>包含已取消報名</small></article>
+        <article class="stat-card"><span class="stat-label"><i class="status-dot confirmed-dot"></i>正取</span><strong id="stat-confirmed">0</strong><small>名額 <span id="admin-capacity">—</span> 位</small></article>
+        <article class="stat-card"><span class="stat-label"><i class="status-dot waitlist-dot"></i>候補</span><strong id="stat-waitlist">0</strong><small>依報名順序遞補</small></article>
+        <article class="stat-card"><span class="stat-label"><i class="status-dot cancelled-dot"></i>已取消</span><strong id="stat-cancelled">0</strong><small>保留在報名紀錄中</small></article>
+        <article class="stat-card stat-revenue"><span class="stat-label">應收總金額 <small>只計正取</small></span><strong id="stat-due">NT$ 0</strong><small>不含候補與已取消</small></article>
+      </div>
+      <section class="panel control-panel"><div><p class="eyebrow">REGISTRATION CONTROL</p><h3>報名開放狀態</h3><p id="open-description">讀取中…</p></div><label class="switch-control"><span id="switch-label">報名開放</span><input type="checkbox" id="open-switch" aria-label="開放報名"><span class="switch-track"><span></span></span></label></section>
+      <section class="panel table-panel"><div class="table-heading"><div><h3>報名名單</h3><p id="result-count">0 筆資料</p></div><label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">搜尋名單</span><input id="search-input" type="search" placeholder="搜尋姓名、Email、查詢碼…"></label></div><p class="table-message" id="table-error" role="alert"></p><div class="table-scroll"><table><thead><tr><th>報名時間</th><th>查詢碼</th><th>狀態</th><th>姓名</th><th>Email</th><th>電話</th><th>品項</th><th>圍裙</th><th>應收金額</th></tr></thead><tbody id="registration-rows"><tr><td colspan="9" class="empty-state">登入後載入報名名單</td></tr></tbody></table></div></section>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><a class="footer-brand" href="index.html">週六午後 <span>·</span> WORKSHOP ADMIN</a><div class="footer-meta"><span>視傳四勤 121253015 陳冬昀</span><a href="https://github.com/dongyang01070107/baking-workshop" aria-label="原始碼儲存庫">原始碼</a><span>前端 v2</span><span>API <b class="api-version">—</b></span></div></footer>
+</body>
+</html>
